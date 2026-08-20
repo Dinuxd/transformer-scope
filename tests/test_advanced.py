@@ -74,7 +74,7 @@ def test_automated_report_has_bounded_evidence_summary(predictor: Predictor) -> 
     assert len(report.layer_target_probabilities) == 13
     assert report.strongest_head.startswith("L")
     assert len(report.findings) == 5
-    assert "not proof" in report.findings[-1]
+    assert "inspection rather than naming" in report.findings[-1]
 
 
 def test_advanced_validation_rejects_unsafe_sizes(predictor: Predictor) -> None:

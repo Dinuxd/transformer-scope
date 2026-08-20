@@ -12,5 +12,5 @@
   "probability_delta": -0.007397,
   "percentage_point_delta": -0.739720,
   "logit_delta": -0.258545,
-  "interpretation_notice": "This is one fixed intervention result, not evidence of a universal component function."
+  "interpretation_notice": "This is one small intervention example. It helps inspect the head, but I do not use it to label the whole model."
 }

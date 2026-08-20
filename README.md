@@ -8,7 +8,7 @@ activation patching, benchmark controls, and reproducible result artifacts. It d
 remote model API.
 
 > Status: **v1.2.0 local release**. The software is complete for its documented GPT-2 scope.
-> Research conclusions remain deliberately limited by the model, datasets, and interventions.
+> The findings are written narrowly because they come from GPT-2-small, fixed prompt sets, and specific interventions.
 
 ## Highlights
 
@@ -58,16 +58,16 @@ the browser only and never leaves the local machine.
 
 ## Local workbench and public portfolio demo
 
-The complete interactive dashboard is designed for **trusted local use by one operator**. It
-loads a local model, accepts arbitrary prompts, runs computationally expensive interventions,
-and has no authentication, tenant isolation, rate limiting, or hardened public deployment
-boundary. Do not expose the local server directly to the internet.
+The complete interactive dashboard is meant for **local use by one person**. It loads a local
+model, accepts arbitrary prompts, and can run heavier interventions. It does not include login,
+rate limiting, or a public deployment layer, so it should not be exposed directly to the
+internet.
 
-The public portfolio presentation should use the reviewed, precomputed examples in
-[`portfolio_demo/`](portfolio_demo/) instead. These samples demonstrate next-token prediction,
-the raw logit lens, one selected attention pattern, and one fixed mean-ablation result without
-running arbitrary visitor input. A later hosted version may place a small allowlisted dataset
-behind a restricted, rate-limited API; that is intentionally outside the current local release.
+The public portfolio uses the saved examples in [`portfolio_demo/`](portfolio_demo/) instead.
+These samples demonstrate next-token prediction, the raw logit lens, one selected attention
+pattern, and one fixed mean-ablation result without running arbitrary visitor input. A later
+hosted version could put a small allowlisted set of examples behind a rate-limited API; that is
+outside the current local release.
 See [`docs/PORTFOLIO_DEMO.md`](docs/PORTFOLIO_DEMO.md) for the safe-demo boundary.
 
 ## Quick start on Windows
@@ -81,8 +81,8 @@ py -3.12 -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-GPT-2 weights are deliberately excluded from GitHub. Download GPT-2-small separately after
-cloning the repository:
+GPT-2 weights are excluded from GitHub. Download GPT-2-small separately after cloning the
+repository:
 
 ```powershell
 transformer-scope-download
@@ -152,7 +152,7 @@ Every analysis command supports `--json` where applicable.
 
 ## What the experiments found
 
-The project preserves negative evidence instead of selecting only attractive demonstrations.
+I kept the failed or mixed results in the repo instead of only showing the attractive examples.
 
 ### Zero-ablation artifact
 
@@ -174,10 +174,10 @@ every interval included zero. See
 same-country patches produced mixed transfer and were outperformed by random control `L6H7`.
 See [`results/relationship_patching_l3h11_v1.json`](results/relationship_patching_l3h11_v1.json).
 
-The defensible v1 conclusion is:
+My v1 takeaway:
 
-> Several GPT-2-small components causally affect factual completion, but these experiments do
-> not establish a uniquely capital-specific head or a complete capital-retrieval circuit.
+> Some GPT-2-small components clearly affect factual completions, but this experiment did not
+> prove a single capital-specific head or a complete capital-retrieval circuit.
 
 See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for metrics and controls.
 
@@ -232,7 +232,7 @@ GPU access. Model weights, caches, logs, and build artifacts are excluded from G
 - Neuron candidate scans test the most active neurons, not every neuron in a layer.
 - Causal tracing currently requires clean and corrupted prompts with equal token counts.
 - Bootstrap intervals describe the supplied prompts, not all language.
-- The dashboard is for trusted local use, not public multi-user deployment.
+- The dashboard is meant to run locally, not as a public multi-user service.
 
 ## Release files
 

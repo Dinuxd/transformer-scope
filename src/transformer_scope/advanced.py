@@ -596,7 +596,7 @@ def build_analysis_report(
         f"({strongest_head.probability_delta * 100:+.3f} percentage points).",
         f"The largest suppressive MLP intervention is layer {strongest_mlp.layer} "
         f"({strongest_mlp.probability_delta * 100:+.3f} percentage points).",
-        "These are prompt-level causal measurements, not proof of a universal component function.",
+        "These are prompt-level causal measurements, so I use them for inspection rather than naming a component.",
     ]
     return AnalysisReport(
         prompt,

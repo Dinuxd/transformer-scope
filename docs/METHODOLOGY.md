@@ -42,7 +42,7 @@ position. This tests sufficiency at one site; it does not isolate a complete cau
 GPT-2's post-activation MLP vector is captured immediately before `c_proj`. One selected scalar
 neuron is replaced with zero at every token position. Candidate scans first select up to 64
 neurons by absolute activation at the final prompt position, then causally test only those
-candidates. This is deliberately not presented as an exhaustive 3,072-neuron scan.
+candidates. I do not treat this as an exhaustive 3,072-neuron scan.
 
 ### Residual causal tracing
 
