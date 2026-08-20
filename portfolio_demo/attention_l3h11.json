@@ -1,0 +1,20 @@
+{
+  "artifact_schema": 1,
+  "feature": "attention_pattern",
+  "model": "gpt2",
+  "prompt": "The capital of France is",
+  "layer": 3,
+  "head": 11,
+  "query_position": 4,
+  "query_token": " is",
+  "sources": [
+    {"position": 0, "token": "The", "weight": 0.086535},
+    {"position": 1, "token": " capital", "weight": 0.824079},
+    {"position": 2, "token": " of", "weight": 0.058495},
+    {"position": 3, "token": " France", "weight": 0.007260},
+    {"position": 4, "token": " is", "weight": 0.023631}
+  ],
+  "normalized_entropy": 0.411037,
+  "peak_attention": 0.824079,
+  "interpretation_notice": "Attention weights show where a head reads, not whether that read caused the output."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "head": "L3H11",
+  "pair_count": 8,
+  "direction_count": 16,
+  "patch_position": "final_token",
+  "mean_source_transfer": 0.0479,
+  "mean_target_answer_effect": -0.0696,
+  "mean_transfer_contrast": 0.1176,
+  "successful_direction_fraction": 0.4375,
+  "mean_kl_divergence": 0.008810,
+  "random_controls": [
+    {"head": "L6H3", "mean_transfer_contrast": -0.0393, "successful_direction_fraction": 0.0625},
+    {"head": "L1H9", "mean_transfer_contrast": 0.0004, "successful_direction_fraction": 0.3125},
+    {"head": "L0H4", "mean_transfer_contrast": -0.0016, "successful_direction_fraction": 0.0625},
+    {"head": "L6H7", "mean_transfer_contrast": 0.1459, "successful_direction_fraction": 0.6875},
+    {"head": "L9H1", "mean_transfer_contrast": 0.0002, "successful_direction_fraction": 0.25}
+  ],
+  "conclusion": "L3H11 produced mixed relationship-transfer effects and did not outperform every random control. Currency and language pairs behaved differently, so the evidence does not establish relationship-specific transfer."
+}

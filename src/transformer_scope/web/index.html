@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TransformerScope — a local GPT-2 interpretability workbench">
+  <title>TransformerScope | GPT-2 Interpretability Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="eyebrow">GPT-2 INTERPRETABILITY WORKBENCH</div>
+        <h1>Transformer<span>Scope</span></h1>
+        <p class="product-description">Inspect logits, attention, activations, and causal interventions.</p>
+        <div class="capability-list" aria-label="Analysis capabilities">
+          <span>Logit lens</span><span>Attention</span><span>Ablation</span>
+          <span>Activation patching</span><span>Causal tracing</span>
+        </div>
+      </div>
+      <div class="header-tools">
+        <div class="status-card" id="statusCard">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div><strong>CONNECTING</strong><small>Loading local model status</small></div>
+        </div>
+        <button class="secondary-button" id="exportButton" disabled>Export session</button>
+      </div>
+    </header>
+
+    <section class="panel prompt-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="panel-label"><span>01</span> Prompt</div>
+          <p class="panel-description">Enter the context used for next-token analysis.</p>
+        </div>
+        <label class="preset-label">Example
+          <select id="promptPreset">
+            <option value="The capital of France is">Capital retrieval</option>
+            <option value="The Eiffel Tower is located in">Location fact</option>
+            <option value="When Mary and John went to the store, John gave a drink to">Indirect object</option>
+            <option value="def fibonacci(n):">Python completion</option>
+            <option value="Roses are red, violets are">Poetic completion</option>
+          </select>
+        </label>
+      </div>
+      <div class="prompt-row">
+        <textarea id="prompt" rows="2" spellcheck="false">The capital of France is</textarea>
+        <button class="primary-button" id="analyzeButton"><span>Analyze prompt</span><b>&rarr;</b></button>
+      </div>
+      <div class="token-strip" id="tokenStrip"><span>Run an analysis to view tokenization.</span></div>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel predictions-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>02</span> Output distribution</div><p class="panel-description">Most likely next tokens after the full prompt.</p></div>
+          <small>CLICK A ROW TO SET TARGET</small>
+        </div>
+        <div class="empty-state" id="predictionEmpty">No prediction has been computed.</div>
+        <div id="predictions" class="bar-list"></div>
+      </article>
+      <article class="panel layers-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>03</span> Layerwise logit lens</div><p class="panel-description">Top decoded token at each residual-stream stage.</p></div>
+          <small>13 RESIDUAL STATES</small>
+        </div>
+        <div class="empty-state" id="layersEmpty">Layer projections will appear after analysis.</div>
+        <div id="layers" class="layer-stack"></div>
+      </article>
+    </section>
+
+    <section class="workspace-grid lower-grid">
+      <article class="panel attention-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>04</span> Attention pattern</div><p class="panel-description">Source-token weights for one attention head.</p></div>
+          <small>FINAL QUERY POSITION</small>
+        </div>
+        <div class="controls compact">
+          <label>Layer<input id="attentionLayer" type="number" min="0" max="11" value="3"></label>
+          <label>Head<input id="attentionHead" type="number" min="0" max="11" value="11"></label>
+          <button id="attentionButton">Inspect head</button>
+        </div>
+        <div class="metric-line" id="attentionMetrics"></div>
+        <div class="empty-state" id="attentionEmpty">Choose a layer and head to inspect its reading pattern.</div>
+        <div id="attentionBars" class="attention-list"></div>
+      </article>
+
+      <article class="panel intervention-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>05</span> Head intervention</div><p class="panel-description">Replace one head output and measure the target change.</p></div>
+          <small>CAUSAL ABLATION</small>
+        </div>
+        <div class="controls intervention-controls">
+          <label>Layer<input id="ablationLayer" type="number" min="0" max="11" value="11"></label>
+          <label>Head<input id="ablationHead" type="number" min="0" max="11" value="2"></label>
+          <label>Replacement<select id="ablationMode"><option value="mean">Mean</option><option value="zero">Zero</option></select></label>
+          <label class="target-control">Target token<input id="targetToken" value=" Paris" spellcheck="false"></label>
+          <button id="ablationButton">Run intervention</button>
+        </div>
+        <div class="empty-state" id="ablationEmpty">No intervention has been run.</div>
+        <div id="ablationResult"></div>
+      </article>
+    </section>
+
+    <section class="panel headmap-panel">
+      <div class="panel-heading">
+        <div><div class="panel-label"><span>06</span> Head effect matrix</div><p class="panel-description">Target-token effect from intervening on every attention head.</p></div>
+        <small>12 LAYERS &times; 12 HEADS</small>
+      </div>
+      <div class="headmap-toolbar">
+        <div class="controls compact">
+          <label>Target token<input id="scanTarget" value=" Paris" spellcheck="false"></label>
+          <label>Replacement<select id="scanMode"><option value="mean">Mean</option><option value="zero">Zero</option></select></label>
+          <button id="headScanButton">Scan all heads</button>
+        </div>
+        <div class="headmap-legend"><span class="negative-swatch"></span> reduces target <i></i> increases target <span class="positive-swatch"></span></div>
+      </div>
+      <div class="empty-state" id="headmapEmpty">Run the scan to compare all 144 attention heads.</div>
+      <div id="headmapSummary" class="metric-line"></div>
+      <div id="headmap" class="headmap"></div>
+      <div id="headmapDetail" class="headmap-detail"></div>
+    </section>
+
+    <section class="panel generation-panel">
+      <div class="panel-heading">
+        <div><div class="panel-label"><span>07</span> Generation trace</div><p class="panel-description">Greedy decoding with a layer trace for each selected token.</p></div>
+        <small>STEP-BY-STEP DECODING</small>
+      </div>
+      <div class="controls compact">
+        <label>New tokens<input id="generationLength" type="number" min="1" max="64" value="12"></label>
+        <label>Top K<input id="generationTopK" type="number" min="1" max="10" value="5"></label>
+        <button id="generationButton">Generate trace</button>
+      </div>
+      <div class="empty-state" id="generationEmpty">No continuation has been generated.</div>
+      <div id="generatedText" class="generated-text"></div>
+      <div id="generationTimeline" class="generation-timeline"></div>
+      <div id="generationDetail" class="generation-detail"></div>
+    </section>
+
+    <section class="panel layer-map-panel">
+      <div class="panel-heading">
+        <div><div class="panel-label"><span>08</span> Layer-token projection</div><p class="panel-description">Decode every token position at every residual stage.</p></div>
+        <small>CLICK A CELL FOR MEASUREMENTS</small>
+      </div>
+      <div class="controls compact">
+        <label>Target token<input id="mapTarget" value=" Paris" spellcheck="false"></label>
+        <label>Color metric<select id="mapMetric"><option value="target_probability">Target probability</option><option value="top_probability">Top probability</option><option value="activation_norm">Activation norm</option><option value="normalized_entropy">Entropy</option></select></label>
+        <button id="layerMapButton">Build projection</button>
+      </div>
+      <div class="empty-state" id="layerMapEmpty">No layer-token projection has been computed.</div>
+      <div class="matrix-viewport"><div id="layerMap" class="layer-map"></div></div>
+      <div id="layerMapDetail" class="headmap-detail"></div>
+    </section>
+
+    <section class="workspace-grid lower-grid">
+      <article class="panel neuron-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>09</span> MLP neuron analysis</div><p class="panel-description">Inspect activation and zero-ablation effects.</p></div>
+          <small>POST-ACTIVATION NEURONS</small>
+        </div>
+        <div class="controls neuron-controls">
+          <label>Layer<input id="neuronLayer" type="number" min="0" max="11" value="8"></label>
+          <label>Neuron<input id="neuronIndex" type="number" min="0" max="3071" value="1734"></label>
+          <label>Target token<input id="neuronTarget" value=" Paris" spellcheck="false"></label>
+          <button id="neuronButton">Inspect neuron</button>
+          <button id="neuronScanButton">Scan top 16</button>
+        </div>
+        <div class="empty-state" id="neuronEmpty">Inspect one neuron or scan the most active candidates.</div>
+        <div id="neuronResult"></div>
+      </article>
+
+      <article class="panel comparison-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>10</span> Prompt comparison</div><p class="panel-description">Compare residual similarity and target probability by layer.</p></div>
+          <small>TWO-PROMPT ANALYSIS</small>
+        </div>
+        <textarea id="comparisonPrompt" rows="2" spellcheck="false">The capital of Germany is</textarea>
+        <div class="controls compact">
+          <label>Target token<input id="comparisonTarget" value=" Paris" spellcheck="false"></label>
+          <button id="comparisonButton">Compare prompts</button>
+        </div>
+        <div class="empty-state" id="comparisonEmpty">No prompt comparison has been run.</div>
+        <div id="comparisonResult"></div>
+      </article>
+    </section>
+
+    <section class="workspace-grid lower-grid">
+      <article class="panel trace-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>11</span> Residual state restoration</div><p class="panel-description">Patch clean states into a corrupted prompt, one layer at a time.</p></div>
+          <small>CAUSAL TRACING</small>
+        </div>
+        <textarea id="corruptedPrompt" rows="2" spellcheck="false">The capital of Japan is</textarea>
+        <div class="controls compact">
+          <label>Target token<input id="traceTarget" value=" Paris" spellcheck="false"></label>
+          <label>Token position<input id="tracePosition" type="number" min="-256" max="255" value="-1"></label>
+          <button id="traceButton">Trace layers</button>
+        </div>
+        <div class="empty-state" id="traceEmpty">No residual restoration trace has been run.</div>
+        <div id="traceResult"></div>
+      </article>
+
+      <article class="panel report-panel">
+        <div class="panel-heading">
+          <div><div class="panel-label"><span>12</span> Analysis summary</div><p class="panel-description">Conservative findings from all heads and MLP blocks.</p></div>
+          <small>144 HEADS + 12 MLPS</small>
+        </div>
+        <div class="controls compact">
+          <label>Target token<input id="reportTarget" value=" Paris" spellcheck="false"></label>
+          <label>Replacement<select id="reportMode"><option value="mean">Mean</option><option value="zero">Zero</option></select></label>
+          <button id="reportButton">Run full analysis</button>
+        </div>
+        <div class="empty-state" id="reportEmpty">No analysis summary has been generated.</div>
+        <div id="reportResult"></div>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading">
+        <div><div class="panel-label"><span>13</span> Saved experiments</div><p class="panel-description">Store and compare up to 20 sessions in this browser.</p></div>
+        <small>LOCAL BROWSER STORAGE</small>
+      </div>
+      <div class="controls compact">
+        <label>Session name<input id="sessionName" placeholder="France baseline"></label>
+        <button id="saveSessionButton">Save session</button>
+        <button class="secondary-button" id="clearHistoryButton">Clear history</button>
+      </div>
+      <div class="empty-state" id="historyEmpty">No saved experiments.</div>
+      <div id="historyTable" class="history-table"></div>
+      <div id="historyComparison" class="history-comparison"></div>
+    </section>
+
+    <footer>
+      <p><strong>Interpretation guidance:</strong> attention describes a reading pattern; causal claims require interventions and controls.</p>
+      <span>LOCAL EXECUTION &middot; NO REMOTE MODEL API</span>
+    </footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

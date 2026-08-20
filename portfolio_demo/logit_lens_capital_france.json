@@ -1,0 +1,23 @@
+{
+  "artifact_schema": 1,
+  "feature": "raw_logit_lens",
+  "model": "gpt2",
+  "prompt": "The capital of France is",
+  "final_position": 4,
+  "top_token_by_residual_stage": [
+    {"stage": 0, "token": " destro", "probability": 0.532703},
+    {"stage": 1, "token": " not", "probability": 0.332223},
+    {"stage": 2, "token": " now", "probability": 0.270868},
+    {"stage": 3, "token": " now", "probability": 0.366201},
+    {"stage": 4, "token": " now", "probability": 0.514926},
+    {"stage": 5, "token": " now", "probability": 0.626903},
+    {"stage": 6, "token": " now", "probability": 0.551665},
+    {"stage": 7, "token": " now", "probability": 0.572369},
+    {"stage": 8, "token": " now", "probability": 0.689096},
+    {"stage": 9, "token": " now", "probability": 0.422659},
+    {"stage": 10, "token": " France", "probability": 0.621242},
+    {"stage": 11, "token": " France", "probability": 0.242425},
+    {"stage": 12, "token": " the", "probability": 0.084591}
+  ],
+  "interpretation_notice": "A raw logit-lens projection is diagnostic and is not a literal transcript of the model's reasoning."
+}

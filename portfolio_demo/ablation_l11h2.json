@@ -1,0 +1,16 @@
+{
+  "artifact_schema": 1,
+  "feature": "fixed_head_ablation",
+  "model": "gpt2",
+  "prompt": "The capital of France is",
+  "layer": 11,
+  "head": 2,
+  "mode": "mean_head_output",
+  "target": " Paris",
+  "baseline_probability": 0.032245,
+  "ablated_probability": 0.024848,
+  "probability_delta": -0.007397,
+  "percentage_point_delta": -0.739720,
+  "logit_delta": -0.258545,
+  "interpretation_notice": "This is one fixed intervention result, not evidence of a universal component function."
+}

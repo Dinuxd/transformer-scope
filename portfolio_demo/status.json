@@ -1,0 +1,11 @@
+{
+  "artifact_schema": 1,
+  "application": "TransformerScope",
+  "application_version": "1.2.0",
+  "model": "gpt2",
+  "model_family": "GPT-2-small",
+  "layers": 12,
+  "attention_heads_per_layer": 12,
+  "parameters": 124439808,
+  "execution": "precomputed static portfolio sample"
+}

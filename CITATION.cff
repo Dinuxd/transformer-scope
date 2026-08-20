@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use TransformerScope, please cite this software."
+title: "TransformerScope: A GPT-2 Interpretability Workbench"
+type: software
+authors:
+  - family-names: "Devinda"
+    given-names: "Dinupa"
+version: 1.2.0
+date-released: 2026-08-20
+license: MIT

@@ -1,0 +1,23 @@
+{
+  "status": "completed_once",
+  "dataset_fingerprint": "ff75362172abd7c08bdc61483ab55473aeee2d79c6ee515faa5fdc7761b97eee",
+  "case_count": 24,
+  "candidate_count": 10,
+  "intervention": "mean_head_output_ablation",
+  "familywise_alpha": 0.05,
+  "simultaneous_confidence": 0.995,
+  "bootstrap_samples_per_head": 5000,
+  "conclusion": "No candidate passed the Bonferroni-adjusted interval criterion because every simultaneous confidence interval included zero.",
+  "results": [
+    {"rank": 1, "head": "L5H7", "capital_effect": -0.5453, "control_effect": -0.2068, "specificity_gap": -0.3386, "ci_low": -0.720, "ci_high": 0.024, "passed": false},
+    {"rank": 2, "head": "L3H11", "capital_effect": -0.6176, "control_effect": -0.2990, "specificity_gap": -0.3186, "ci_low": -0.838, "ci_high": 0.340, "passed": false},
+    {"rank": 3, "head": "L7H8", "capital_effect": -0.4020, "control_effect": -0.1911, "specificity_gap": -0.2110, "ci_low": -0.480, "ci_high": 0.055, "passed": false},
+    {"rank": 4, "head": "L4H4", "capital_effect": -0.2035, "control_effect": -0.0215, "specificity_gap": -0.1820, "ci_low": -0.394, "ci_high": 0.013, "passed": false},
+    {"rank": 5, "head": "L11H2", "capital_effect": -0.3035, "control_effect": -0.1657, "specificity_gap": -0.1378, "ci_low": -0.479, "ci_high": 0.203, "passed": false},
+    {"rank": 6, "head": "L6H1", "capital_effect": -0.3798, "control_effect": -0.2801, "specificity_gap": -0.0997, "ci_low": -0.460, "ci_high": 0.217, "passed": false},
+    {"rank": 7, "head": "L10H0", "capital_effect": -0.3479, "control_effect": -0.2681, "specificity_gap": -0.0797, "ci_low": -0.365, "ci_high": 0.192, "passed": false},
+    {"rank": 8, "head": "L4H0", "capital_effect": -0.0812, "control_effect": -0.0144, "specificity_gap": -0.0668, "ci_low": -0.145, "ci_high": 0.017, "passed": false},
+    {"rank": 9, "head": "L11H3", "capital_effect": -0.2388, "control_effect": -0.1775, "specificity_gap": -0.0614, "ci_low": -0.272, "ci_high": 0.146, "passed": false},
+    {"rank": 10, "head": "L5H2", "capital_effect": -0.2129, "control_effect": -0.1687, "specificity_gap": -0.0441, "ci_low": -0.407, "ci_high": 0.353, "passed": false}
+  ]
+}

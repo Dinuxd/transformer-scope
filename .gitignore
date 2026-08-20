@@ -1,0 +1,32 @@
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local environments and runtime output
+.venv/
+venv/
+.logs/
+
+# Packaging output
+build/
+dist/
+*.egg-info/
+
+# Only the two reviewed research artifacts belong in Git.
+results/*
+!results/.gitkeep
+!results/final_evaluation_v1.json
+!results/relationship_patching_l3h11_v1.json
+
+# Model weights are downloaded separately and must never be committed.
+models/**/model.safetensors
+models/**/*.bin
+models/**/.cache/
+models/*
+!models/.gitkeep

@@ -1,0 +1,14 @@
+{
+  "artifact_schema": 1,
+  "feature": "next_token_prediction",
+  "model": "gpt2",
+  "prompt": "The capital of France is",
+  "input_tokens": ["The", " capital", " of", " France", " is"],
+  "predictions": [
+    {"token": " the", "token_id": 262, "probability": 0.084593},
+    {"token": " now", "token_id": 783, "probability": 0.047945},
+    {"token": " a", "token_id": 257, "probability": 0.046158},
+    {"token": " France", "token_id": 4881, "probability": 0.032377},
+    {"token": " Paris", "token_id": 6342, "probability": 0.032245}
+  ]
+}

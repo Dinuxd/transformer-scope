@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transformer-scope"
+version = "1.2.0"
+description = "A local GPT-2 interpretability workbench for logits, attention, activations, and causal interventions."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { file = "LICENSE" }
+authors = [{ name = "Dinupa Devinda" }]
+keywords = ["transformers", "interpretability", "mechanistic-interpretability", "pytorch", "gpt2"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "huggingface-hub>=0.26",
+    "torch>=2.5",
+    "transformers>=4.48,<5",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+transformer-scope = "transformer_scope.cli:main"
+transformer-scope-web = "transformer_scope.server:main"
+transformer-scope-doctor = "transformer_scope.doctor:main"
+transformer-scope-download = "transformer_scope.download_model:main"
+
+[tool.setuptools.package-data]
+transformer_scope = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
