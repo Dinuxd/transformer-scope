@@ -83,8 +83,8 @@ relations, models, or training runs.
 
 ## Interpretation rules
 
-1. High attention is a reading pattern, not causal proof.
-2. A single large ablation is not a component interpretation.
+1. High attention shows where a head reads; it does not prove the head caused the answer.
+2. One large ablation result is not enough to name what a component does.
 3. Compare zero and mean interventions.
 4. Use random or exhaustive controls.
 5. Do not reuse discovery examples as final evidence.

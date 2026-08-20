@@ -1,8 +1,8 @@
 # Portfolio demo boundary
 
 TransformerScope is a local interpretability workbench, not a public inference service. The
-portfolio should show saved GPT-2-small examples. That keeps the demo fast, reproducible,
-inexpensive, and safe to publish.
+portfolio shows saved GPT-2-small examples so the page stays fast, cheap to host, and easy to
+review.
 
 ## Suitable public demonstrations
 
@@ -19,19 +19,16 @@ The JSON files in [`../portfolio_demo/`](../portfolio_demo/) contain only these 
 non-sensitive examples. They contain no model weights, local paths, user prompts, machine
 identifiers, logs, or browser history.
 
-## Keep local-only
+## What stays local
 
-Do not publicly expose the full dashboard, arbitrary prompt submission, exhaustive head or
-neuron scans, activation patching, causal tracing, session history, or model-download actions.
-The local server has no login, user isolation, abuse controls, or production resource
-management. It should remain bound to `127.0.0.1` and be used only on your own machine.
+The full dashboard stays on the local machine. It can run custom prompts, longer scans,
+activation patching, causal tracing, session history, and model-download actions. Those are
+useful while experimenting, but they are not needed on the public portfolio page.
 
-## Possible restricted hosted version
+## Possible hosted version
 
-A future hosted demo could serve only allowlisted examples through a read-only API with input
-validation, rate limits, execution budgets, response caching, and no access to local paths or
-model-management operations. Until those controls exist, the saved artifacts are the public
-demo.
+A hosted version would need a small API, input limits, rate limits, caching, and no access to
+local paths or model-management actions. For now, the public demo uses saved artifacts.
 
 ## Reproducing the samples locally
 

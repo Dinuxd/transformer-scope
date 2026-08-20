@@ -3,12 +3,12 @@
 **GPT-2 Interpretability Workbench**
 
 TransformerScope is a local workbench for inspecting GPT-2 logits, attention, activations, and
-causal interventions. It combines a structured dashboard, a Python/CLI experiment engine,
-activation patching, benchmark controls, and reproducible result artifacts. It does not call a
-remote model API.
+interventions. It combines a browser dashboard, Python/CLI tools, activation patching, benchmark
+controls, and saved result artifacts. It runs against a local model and does not call a remote
+model API.
 
-> Status: **v1.2.0 local release**. The software is complete for its documented GPT-2 scope.
-> The findings are written narrowly because they come from GPT-2-small, fixed prompt sets, and specific interventions.
+> Status: **v1.2.0 local release**. This version focuses on GPT-2-small and the analysis tools
+> listed below.
 
 ## Highlights
 
@@ -19,7 +19,7 @@ remote model API.
 - Zero and calibrated-mean attention-head ablation
 - Zero and calibrated-mean MLP ablation
 - Final-position cross-prompt activation patching
-- Clickable 12 x 12 causal head map covering all 144 heads
+- Clickable 12 x 12 head-effect map covering all 144 heads
 - Discovery, validation, final-test, and random-control suites
 - Exhaustive head ranking and bootstrap confidence intervals
 - JSON CLI output and downloadable dashboard sessions
@@ -48,7 +48,7 @@ The dashboard provides thirteen connected instruments:
 12. Analysis summary
 13. Saved experiment comparison
 
-Clicking a causal-map cell loads that head into the attention and intervention controls.
+Clicking a head-map cell loads that head into the attention and intervention controls.
 **Export session** downloads the current analysis and model metadata as a reproducible
 artifact.
 
@@ -65,10 +65,8 @@ internet.
 
 The public portfolio uses the saved examples in [`portfolio_demo/`](portfolio_demo/) instead.
 These samples demonstrate next-token prediction, the raw logit lens, one selected attention
-pattern, and one fixed mean-ablation result without running arbitrary visitor input. A later
-hosted version could put a small allowlisted set of examples behind a rate-limited API; that is
-outside the current local release.
-See [`docs/PORTFOLIO_DEMO.md`](docs/PORTFOLIO_DEMO.md) for the safe-demo boundary.
+pattern, and one saved mean-ablation result without running visitor input on the live website.
+See [`docs/PORTFOLIO_DEMO.md`](docs/PORTFOLIO_DEMO.md) for what is shown publicly.
 
 ## Quick start on Windows
 
@@ -176,8 +174,8 @@ See [`results/relationship_patching_l3h11_v1.json`](results/relationship_patchin
 
 My v1 takeaway:
 
-> Some GPT-2-small components clearly affect factual completions, but this experiment did not
-> prove a single capital-specific head or a complete capital-retrieval circuit.
+> Some GPT-2-small components clearly changed factual completions in these tests, but I would not
+> describe any one head as "the capital head" from this evidence alone.
 
 See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for metrics and controls.
 
@@ -191,7 +189,7 @@ Browser dashboard
 
 CLI
     -> prediction / attention / interventions
-        -> benchmarks / scans / preserved JSON results
+        -> benchmarks / scans / saved JSON results
 ```
 
 | Module | Responsibility |
@@ -226,7 +224,7 @@ GPU access. Model weights, caches, logs, and build artifacts are excluded from G
 - GPT-2-small is a 124M next-token model, not a modern instruction model.
 - Raw logit-lens projections are diagnostic and can be brittle.
 - Attention weights show where a head reads, not whether that read caused an output.
-- Mean ablation remains an approximate baseline.
+- Mean ablation is an approximate baseline.
 - Intervention scoring currently requires a single-token target.
 - Greedy generation is an inspection mode, not a configurable production sampler.
 - Neuron candidate scans test the most active neurons, not every neuron in a layer.
@@ -245,8 +243,12 @@ GPU access. Model weights, caches, logs, and build artifacts are excluded from G
 - [`results/final_evaluation_v1.json`](results/final_evaluation_v1.json)
 - [`results/relationship_patching_l3h11_v1.json`](results/relationship_patching_l3h11_v1.json)
 
-## Future research
+## Ideas for later
 
-The GPT-2 release is closed. Later versions may add tuned-lens probes, explicit component-edge
-path patching, additional model families, multi-token intervention metrics, and a hosted
-read-only demo. These are future directions, not unfinished v1.2 promises.
+Things I may try later:
+
+- tuned-lens style probes
+- cleaner path-patching experiments
+- more model families
+- multi-token intervention metrics
+- a small hosted demo with fixed examples
