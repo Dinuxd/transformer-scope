@@ -36,6 +36,7 @@
         </div>
         <label class="preset-label">Example
           <select id="promptPreset">
+            <option value="Earth orbits the">Earth orbit</option>
             <option value="The capital of France is">Capital retrieval</option>
             <option value="The Eiffel Tower is located in">Location fact</option>
             <option value="When Mary and John went to the store, John gave a drink to">Indirect object</option>
@@ -45,7 +46,7 @@
         </label>
       </div>
       <div class="prompt-row">
-        <textarea id="prompt" rows="2" spellcheck="false">The capital of France is</textarea>
+        <textarea id="prompt" rows="2" spellcheck="false">Earth orbits the</textarea>
         <button class="primary-button" id="analyzeButton"><span>Analyze prompt</span><b>&rarr;</b></button>
       </div>
       <div class="token-strip" id="tokenStrip"><span>Run an analysis to view tokenization.</span></div>
@@ -95,7 +96,7 @@
           <label>Layer<input id="ablationLayer" type="number" min="0" max="11" value="11"></label>
           <label>Head<input id="ablationHead" type="number" min="0" max="11" value="2"></label>
           <label>Replacement<select id="ablationMode"><option value="mean">Mean</option><option value="zero">Zero</option></select></label>
-          <label class="target-control">Target token<input id="targetToken" value=" Paris" spellcheck="false"></label>
+          <label class="target-control">Target token<input id="targetToken" value=" Sun" spellcheck="false"></label>
           <button id="ablationButton">Run intervention</button>
         </div>
         <div class="empty-state" id="ablationEmpty">No intervention has been run.</div>
@@ -110,7 +111,7 @@
       </div>
       <div class="headmap-toolbar">
         <div class="controls compact">
-          <label>Target token<input id="scanTarget" value=" Paris" spellcheck="false"></label>
+          <label>Target token<input id="scanTarget" value=" Sun" spellcheck="false"></label>
           <label>Replacement<select id="scanMode"><option value="mean">Mean</option><option value="zero">Zero</option></select></label>
           <button id="headScanButton">Scan all heads</button>
         </div>
@@ -144,7 +145,7 @@
         <small>CLICK A CELL FOR MEASUREMENTS</small>
       </div>
       <div class="controls compact">
-        <label>Target token<input id="mapTarget" value=" Paris" spellcheck="false"></label>
+        <label>Target token<input id="mapTarget" value=" Sun" spellcheck="false"></label>
         <label>Color metric<select id="mapMetric"><option value="target_probability">Target probability</option><option value="top_probability">Top probability</option><option value="activation_norm">Activation norm</option><option value="normalized_entropy">Entropy</option></select></label>
         <button id="layerMapButton">Build projection</button>
       </div>
@@ -162,7 +163,7 @@
         <div class="controls neuron-controls">
           <label>Layer<input id="neuronLayer" type="number" min="0" max="11" value="8"></label>
           <label>Neuron<input id="neuronIndex" type="number" min="0" max="3071" value="1734"></label>
-          <label>Target token<input id="neuronTarget" value=" Paris" spellcheck="false"></label>
+          <label>Target token<input id="neuronTarget" value=" Sun" spellcheck="false"></label>
           <button id="neuronButton">Inspect neuron</button>
           <button id="neuronScanButton">Scan top 16</button>
         </div>
@@ -175,9 +176,9 @@
           <div><div class="panel-label"><span>10</span> Prompt comparison</div><p class="panel-description">Compare residual similarity and target probability by layer.</p></div>
           <small>TWO-PROMPT ANALYSIS</small>
         </div>
-        <textarea id="comparisonPrompt" rows="2" spellcheck="false">The capital of Germany is</textarea>
+        <textarea id="comparisonPrompt" rows="2" spellcheck="false">Moon orbits the</textarea>
         <div class="controls compact">
-          <label>Target token<input id="comparisonTarget" value=" Paris" spellcheck="false"></label>
+          <label>Target token<input id="comparisonTarget" value=" Sun" spellcheck="false"></label>
           <button id="comparisonButton">Compare prompts</button>
         </div>
         <div class="empty-state" id="comparisonEmpty">No prompt comparison has been run.</div>
@@ -191,9 +192,9 @@
           <div><div class="panel-label"><span>11</span> Residual state restoration</div><p class="panel-description">Patch clean states into a corrupted prompt, one layer at a time.</p></div>
           <small>CAUSAL TRACING</small>
         </div>
-        <textarea id="corruptedPrompt" rows="2" spellcheck="false">The capital of Japan is</textarea>
+        <textarea id="corruptedPrompt" rows="2" spellcheck="false">planet orbits the</textarea>
         <div class="controls compact">
-          <label>Target token<input id="traceTarget" value=" Paris" spellcheck="false"></label>
+          <label>Target token<input id="traceTarget" value=" Sun" spellcheck="false"></label>
           <label>Token position<input id="tracePosition" type="number" min="-256" max="255" value="-1"></label>
           <button id="traceButton">Trace layers</button>
         </div>
@@ -207,7 +208,7 @@
           <small>144 HEADS + 12 MLPS</small>
         </div>
         <div class="controls compact">
-          <label>Target token<input id="reportTarget" value=" Paris" spellcheck="false"></label>
+          <label>Target token<input id="reportTarget" value=" Sun" spellcheck="false"></label>
           <label>Replacement<select id="reportMode"><option value="mean">Mean</option><option value="zero">Zero</option></select></label>
           <button id="reportButton">Run full analysis</button>
         </div>
@@ -222,7 +223,7 @@
         <small>LOCAL BROWSER STORAGE</small>
       </div>
       <div class="controls compact">
-        <label>Session name<input id="sessionName" placeholder="France baseline"></label>
+        <label>Session name<input id="sessionName" placeholder="Earth orbit baseline"></label>
         <button id="saveSessionButton">Save session</button>
         <button class="secondary-button" id="clearHistoryButton">Clear history</button>
       </div>

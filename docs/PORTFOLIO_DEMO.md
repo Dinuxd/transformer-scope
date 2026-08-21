@@ -1,8 +1,7 @@
 # Portfolio demo boundary
 
-TransformerScope is a local interpretability workbench, not a public inference service. The
-portfolio shows saved GPT-2-small examples so the page stays fast, cheap to host, and easy to
-review.
+TransformerScope is a local interpretability workbench. The portfolio shows saved GPT-2-small
+examples so the page stays fast, cheap to host, and easy to review.
 
 ## Suitable public demonstrations
 

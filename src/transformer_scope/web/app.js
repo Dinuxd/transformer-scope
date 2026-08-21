@@ -345,6 +345,7 @@ $("clearHistoryButton").addEventListener("click", clearHistory); $("exportButton
 $("promptPreset").addEventListener("change", (event) => {
   $("prompt").value = event.target.value;
   const presetTargets = {
+    "Earth orbits the": " Sun",
     "The capital of France is": " Paris",
     "The Eiffel Tower is located in": " Paris",
     "When Mary and John went to the store, John gave a drink to": " Mary",

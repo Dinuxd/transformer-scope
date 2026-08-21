@@ -59,9 +59,8 @@ the browser only and never leaves the local machine.
 ## Local workbench and public portfolio demo
 
 The complete interactive dashboard is meant for **local use by one person**. It loads a local
-model, accepts arbitrary prompts, and can run heavier interventions. It does not include login,
-rate limiting, or a public deployment layer, so it should not be exposed directly to the
-internet.
+model, accepts custom prompts, and can run heavier interventions. I keep it local because it
+does not need accounts, rate limits, or a public deployment layer for this version.
 
 The public portfolio uses the saved examples in [`portfolio_demo/`](portfolio_demo/) instead.
 These samples demonstrate next-token prediction, the raw logit lens, one selected attention
